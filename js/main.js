@@ -2721,14 +2721,23 @@ function applyHeroWriteup() {
 
 // checkStorageUpdates is defined above at line 2412 with storage diff guards
 
-// Cloud sync from central repository data/cms.json
+async function fetchLiveCmsData() {
+  const ts = Date.now();
+  try {
+    const apiRes = await fetch('/api/cms?v=' + ts, { cache: 'no-store' });
+    if (apiRes.ok) return await apiRes.json();
+  } catch (e) {}
+  const staticRes = await fetch('data/cms.json?v=' + ts, { cache: 'no-store' });
+  if (staticRes.ok) return await staticRes.json();
+  return null;
+}
+
+// Cloud sync from direct CMS endpoint (/api/cms) with static fallback (data/cms.json)
 // Always force-applies the server's authoritative data, bypassing stale localStorage cache.
 async function initCloudSync() {
   try {
-    const res = await fetch('data/cms.json?v=' + Date.now());
-    if (res.ok) {
-      const data = await res.json();
-      if (!data) return;
+    const data = await fetchLiveCmsData();
+    if (data) {
 
       // Sync blogs - Authoritative sync from data/cms.json (4 latest news)
       if (Array.isArray(data.blogs) && data.blogs.length > 0) {
@@ -2795,9 +2804,8 @@ async function initCloudSync() {
 // ==========================================
 async function fetchCmsStandings() {
   try {
-    const res = await fetch('data/cms.json?v=' + Date.now());
-    if (!res.ok) return;
-    const cms = await res.json();
+    const cms = await fetchLiveCmsData();
+    if (!cms) return;
 
     // Sync Standings Poster Graphic
     if (cms.standingsPoster) {

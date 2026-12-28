@@ -4,6 +4,7 @@ import path from 'path';
 import { verifyAdminToken } from '@/lib/admin-token';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
+import { saveCmsData } from '@/lib/cms';
 
 const GH_OWNER = process.env.GITHUB_OWNER || 'crow1126';
 const GH_REPO = process.env.GITHUB_REPO || 'young-apostles-fc';
@@ -159,13 +160,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const token = body.token || process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
-    if (!token) {
-      return NextResponse.json(
-        { error: 'No GitHub token configured.', needsClientToken: true },
-        { status: 400, headers: { 'Access-Control-Allow-Origin': '*' } }
-      );
-    }
+    const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || body.token;
 
     // ── Parse the data URI ──────────────────────────────────────────────────
     const { dataUrl, filename = 'standings-poster.jpg', label = 'standings poster' } = body;
@@ -190,22 +185,8 @@ export async function POST(request: NextRequest) {
     const cmsRelPath = 'data/cms.json';
     const relativeWebPath = `data/${filename}`;
 
-    // ── Read and update cms.json ────────────────────────────────────────────
-    let existingCms: Record<string, any> = {};
-    const cmsFilePath = path.join(process.cwd(), 'data', 'cms.json');
-    try {
-      if (fs.existsSync(cmsFilePath)) {
-        existingCms = JSON.parse(fs.readFileSync(cmsFilePath, 'utf-8'));
-      }
-    } catch (e) {
-      console.warn('Could not read existing cms.json:', e);
-    }
-
-    existingCms.standingsPoster = relativeWebPath;
-    existingCms.lastUpdated = new Date().toISOString();
-    const newCmsJsonStr = JSON.stringify(existingCms, null, 2);
-
-    // ── Write locally for dev / immediate serving ───────────────────────────
+    // ── Write image locally when filesystem is writable ─────────────────────
+    let wroteImageToDisk = false;
     try {
       const imgBuffer = Buffer.from(base64Content, 'base64');
       const rootImgPath = path.join(process.cwd(), imageRelPath);
@@ -214,32 +195,42 @@ export async function POST(request: NextRequest) {
       fs.mkdirSync(path.dirname(publicImgPath), { recursive: true });
       fs.writeFileSync(rootImgPath, imgBuffer);
       fs.writeFileSync(publicImgPath, imgBuffer);
-
-      // Write cms.json locally in both root and public
-      fs.writeFileSync(cmsFilePath, newCmsJsonStr, 'utf-8');
-      const publicCmsPath = path.join(process.cwd(), 'public', 'data', 'cms.json');
-      fs.writeFileSync(publicCmsPath, newCmsJsonStr, 'utf-8');
-    } catch (e) {
-      console.warn('Local disk write error:', e);
+      wroteImageToDisk = true;
+    } catch {
+      // Expected on read-only serverless filesystems; store dataUrl directly in CMS
     }
 
-    // ── Atomically commit everything to GitHub in ONE single commit ─────────
-    const commitResult = await commitImageAndCmsToGitHub(
-      token,
-      base64Content,
-      imageRelPath,
-      cmsRelPath,
-      newCmsJsonStr,
-      `cms: upload ${label} and update standingsPoster via Admin Portal`
-    );
+    const posterRef = wroteImageToDisk || token ? relativeWebPath : dataUrl;
+    const { cms: updatedCms, storage } = await saveCmsData({ standingsPoster: posterRef });
+    const newCmsJsonStr = JSON.stringify(updatedCms, null, 2);
+
+    // ── Optional GitHub mirror (only if server env token is configured) ─────
+    let commitSha: string | undefined;
+    if (token) {
+      try {
+        const commitResult = await commitImageAndCmsToGitHub(
+          token,
+          base64Content,
+          imageRelPath,
+          cmsRelPath,
+          newCmsJsonStr,
+          `cms: upload ${label} and update standingsPoster via Admin Portal`
+        );
+        commitSha = commitResult.sha;
+      } catch (ghErr: any) {
+        console.warn('[/api/upload-image] Optional GitHub mirror skipped/failed:', ghErr.message);
+      }
+    }
 
     return NextResponse.json(
       {
         success: true,
-        path: relativeWebPath,
-        url: `/${relativeWebPath}`,
-        commit: commitResult.sha,
-        message: `${label} uploaded and published live!`,
+        directMode: true,
+        storage,
+        path: posterRef,
+        url: posterRef.startsWith('data:') ? posterRef : `/${posterRef}`,
+        ...(commitSha ? { commit: commitSha } : {}),
+        message: `${label} uploaded and published directly!`,
       },
       { status: 200, headers: { 'Access-Control-Allow-Origin': '*' } }
     );

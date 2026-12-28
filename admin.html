@@ -1497,24 +1497,28 @@
           </div>
 
           <div class="settings-card">
-            <h3><i class="fa-brands fa-github" style="color:var(--agold);margin-right:0.5rem;"></i> GitHub Sync — Push CMS to Live Site</h3>
+            <h3><i class="fa-solid fa-bolt" style="color:var(--agold);margin-right:0.5rem;"></i> Direct CMS Control (Live Sync Active)</h3>
             <p class="settings-note" style="margin-bottom:0.75rem;">
-              Enter your GitHub Personal Access Token so that when you save news, fixtures, standings or videos, the changes are automatically pushed to the live site for <strong style="color:#fff;">all visitors</strong>.<br><br>
-              <strong>Multi-Device Notice:</strong> Browser security isolates saved tokens to each device. If you use both a laptop and a mobile phone, save the token on each device or use <strong>"Pair Mobile Phone"</strong> below to connect in seconds.
+              <strong style="color:#4ade80;"><i class="fa-solid fa-circle-check"></i> No GitHub token required!</strong> All changes you save (news, hero, fixtures, standings, posters, and TV videos) are published directly through the club server to the live website.
             </p>
             <div id="ghSyncStatus" style="font-size:0.78rem;margin-bottom:0.85rem;"></div>
-            <div class="admin-form-group">
-              <label>GitHub Personal Access Token</label>
-              <input type="password" class="admin-input" id="ghToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxx">
-            </div>
-            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
-              <button class="btn-admin-primary" onclick="saveGhToken()"><i class="fa-solid fa-key"></i> Save Token</button>
-              <button class="btn-admin-secondary" onclick="testGhSync()"><i class="fa-solid fa-wifi"></i> Test Connection</button>
-              <button class="btn-admin-secondary" id="btnPairPhone" style="display:none;background:rgba(241,180,52,0.12);color:var(--agold);border-color:rgba(241,180,52,0.3);" onclick="pairMobileDevice()"><i class="fa-solid fa-mobile-screen"></i> One-Time Mobile Link</button>
-              <button class="btn-admin-secondary" id="btnShareWhatsApp" style="display:none;background:rgba(37,211,102,0.12);color:#25D366;border-color:rgba(37,211,102,0.3);" onclick="sharePairUrlWhatsApp()"><i class="fa-brands fa-whatsapp"></i> Send to WhatsApp</button>
-              <button class="btn-admin-secondary" id="btnClearGhToken" style="display:none;color:var(--adanger);border-color:rgba(239,68,68,0.3);" onclick="clearGhToken()"><i class="fa-solid fa-trash"></i> Remove</button>
-            </div>
-            <p class="settings-note" style="margin-top:0.75rem;">Token is stored safely in this browser's localStorage. Repo: <code>crow1126/young-apostles-fc</code> · Branch: <code>main</code></p>
+            <details style="margin-top:0.5rem;">
+              <summary style="cursor:pointer;font-size:0.78rem;color:var(--amuted);font-weight:600;">Optional: GitHub Backup Mirror (Advanced)</summary>
+              <div style="margin-top:0.75rem;">
+                <div class="admin-form-group">
+                  <label>Optional GitHub Personal Access Token</label>
+                  <input type="password" class="admin-input" id="ghToken" placeholder="Optional — leave blank for Direct Control">
+                </div>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+                  <button class="btn-admin-secondary" onclick="saveGhToken()"><i class="fa-solid fa-key"></i> Save Optional Token</button>
+                  <button class="btn-admin-secondary" onclick="testGhSync()"><i class="fa-solid fa-wifi"></i> Test GitHub</button>
+                  <button class="btn-admin-secondary" id="btnPairPhone" style="display:none;background:rgba(241,180,52,0.12);color:var(--agold);border-color:rgba(241,180,52,0.3);" onclick="pairMobileDevice()"><i class="fa-solid fa-mobile-screen"></i> One-Time Mobile Link</button>
+                  <button class="btn-admin-secondary" id="btnShareWhatsApp" style="display:none;background:rgba(37,211,102,0.12);color:#25D366;border-color:rgba(37,211,102,0.3);" onclick="sharePairUrlWhatsApp()"><i class="fa-brands fa-whatsapp"></i> Send to WhatsApp</button>
+                  <button class="btn-admin-secondary" id="btnClearGhToken" style="display:none;color:var(--adanger);border-color:rgba(239,68,68,0.3);" onclick="clearGhToken()"><i class="fa-solid fa-trash"></i> Remove</button>
+                </div>
+                <p class="settings-note" style="margin-top:0.65rem;">Only needed if you also want changes mirrored as Git commits. Repo: <code>crow1126/young-apostles-fc</code> · Branch: <code>main</code></p>
+              </div>
+            </details>
           </div>
 
           <div class="settings-card">
@@ -1709,7 +1713,7 @@ function renderSettingsPanel() {
       <div style="background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.3);border-radius:8px;padding:0.6rem 0.85rem;color:#4ade80;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
         <div style="display:flex;align-items:center;gap:0.5rem;font-weight:600;">
           <i class="fa-solid fa-circle-check"></i>
-          <span>GitHub token is active &amp; remembered on this device (<code>${masked}</code>)</span>
+          <span>Direct Control active &amp; optional GitHub backup token connected (<code>${masked}</code>)</span>
         </div>
       </div>
     `;
@@ -1718,9 +1722,9 @@ function renderSettingsPanel() {
     if (clearBtn) clearBtn.style.display = 'inline-flex';
   } else {
     statusEl.innerHTML = `
-      <div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);border-radius:8px;padding:0.6rem 0.85rem;color:#fbbf24;display:flex;align-items:center;gap:0.5rem;font-weight:500;">
-        <i class="fa-solid fa-triangle-exclamation"></i>
-        <span>No GitHub token saved on this device. Paste your token below or use your setup link.</span>
+      <div style="background:rgba(22,163,74,0.12);border:1px solid rgba(22,163,74,0.3);border-radius:8px;padding:0.6rem 0.85rem;color:#4ade80;display:flex;align-items:center;gap:0.5rem;font-weight:600;">
+        <i class="fa-solid fa-bolt"></i>
+        <span>Direct Control active — no GitHub token required. Changes publish straight from this portal.</span>
       </div>
     `;
     if (pairBtn) pairBtn.style.display = 'none';
@@ -1910,7 +1914,7 @@ function buildCmsPayload(remoteCms = null) {
 }
 
 async function pushCmsToGitHub(label) {
-  // 1. First attempt to push through secure serverless function /api/sync
+  // Direct Control: publish straight through /api/sync with NO GitHub token required
   try {
     const payload = buildCmsPayload();
     const token = getGhToken();
@@ -1922,78 +1926,24 @@ async function pushCmsToGitHub(label) {
       method: 'POST',
       headers: headers,
       credentials: 'include',
-      body: JSON.stringify({ payload, label, token: token || undefined, adminToken })
+      body: JSON.stringify({ payload, label, ...(token ? { token } : {}), adminToken })
     });
     if (syncRes.ok) {
-      adminToast(`✅ Pushed live! ${label || 'Changes'} will be visible in ~30s.`);
+      const resData = await syncRes.json().catch(() => ({}));
+      adminToast(`✅ ${resData.message || `Published ${label || 'changes'} directly!`}`);
       return;
     } else {
       const errData = await syncRes.json().catch(() => ({}));
       if (syncRes.status === 401) {
-        adminToast('⚠️ Session expired or unauthorized. Please re-login.');
+        adminToast('⚠️ Session expired or unauthorized. Please re-login.');
         return;
       }
-      // If serverless is not configured with environment token and client has no token, prompt
-      if (errData && errData.needsClientToken && !token) {
-        showMissingTokenModal(label);
-        return;
-      }
-    }
-  } catch(e) {
-    // If running offline or without serverless proxy, fallback to direct GitHub API
-  }
-
-  // 2. Direct GitHub REST API fallback
-  const token = getGhToken();
-  if (!token) {
-    showMissingTokenModal(label);
-    return;
-  }
-  try {
-    // Get current file SHA and content
-    const getRes = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_FILE}?ref=${GH_BRANCH}`, {
-      headers: { Authorization: `token ${token}`, Accept: 'application/vnd.github.v3+json' }
-    });
-    if (!getRes.ok) {
-      if (getRes.status === 401 || getRes.status === 403) {
-        showMissingTokenModal(label, 'GitHub token is invalid or has expired. Please check or replace your token:');
-      } else {
-        adminToast('⚠️ Saved locally. GitHub push failed — check token.');
-      }
+      adminToast(`⚠️ Could not publish: ${errData.error || 'Server error. Saved locally.'}`);
       return;
     }
-    const fileData = await getRes.json();
-    const sha = fileData.sha;
-    let remoteCms = null;
-    try {
-      if (fileData.content) {
-        remoteCms = JSON.parse(decodeURIComponent(escape(atob(fileData.content.replace(/\s/g, '')))));
-      }
-    } catch(e) {}
-
-    // Build new content safely merged
-    const newContent = JSON.stringify(buildCmsPayload(remoteCms), null, 2);
-    const encoded = btoa(unescape(encodeURIComponent(newContent)));
-
-    // Commit
-    const putRes = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_FILE}`, {
-      method: 'PUT',
-      headers: { Authorization: `token ${token}`, Accept: 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        message: `cms: update ${label || 'content'} via Admin Portal`,
-        content: encoded,
-        sha: sha,
-        branch: GH_BRANCH
-      })
-    });
-    if (putRes.ok) {
-      adminToast(`✅ Pushed live! ${label || 'Changes'} visible in ~30s.`);
-    } else {
-      const d = await putRes.json().catch(() => ({}));
-      adminToast(`⚠️ Saved locally. GitHub error: ${d.message || 'Could not commit'}`);
-    }
-  } catch(e) {
-    adminToast('⚠️ Saved locally. Network error pushing to GitHub.');
+  } catch (e) {
+    adminToast('⚠️ Saved locally. Could not reach /api/sync server.');
+    return;
   }
 }
 

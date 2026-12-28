@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
 import { verifyAdminToken } from '@/lib/admin-token';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
+import { saveCmsData } from '@/lib/cms';
 
 const GH_OWNER = process.env.GITHUB_OWNER || 'crow1126';
 const GH_REPO = process.env.GITHUB_REPO || 'young-apostles-fc';
@@ -218,17 +217,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // ── GitHub token ──────────────────────────────────────────────────────────
-    const token = body.token || process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
-
-    if (!token) {
-      return NextResponse.json(
-        { error: 'No GitHub token configured on server or in request.', needsClientToken: true },
-        { status: 400, headers: { 'Access-Control-Allow-Origin': '*' } }
-      );
-    }
-
-    // ── Payload validation & safe merge ──────────────────────────────────────
+    // ── Payload validation & direct save (no GitHub token required) ──────────
     const { payload, label } = body;
     if (!payload || typeof payload !== 'object') {
       return NextResponse.json(
@@ -237,60 +226,40 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Read existing cms.json to ensure no section is wiped out if client sent partial data
-    let existingCms: Record<string, any> = {};
-    try {
-      const cmsPath = path.join(process.cwd(), 'data', 'cms.json');
-      if (fs.existsSync(cmsPath)) {
-        existingCms = JSON.parse(fs.readFileSync(cmsPath, 'utf-8'));
-      }
-    } catch (e) {
-      console.warn('Could not read existing data/cms.json for merge:', e);
-    }
-
-    // Merge: existing server data overridden by any keys provided in client payload
-    const merged: Record<string, any> = { ...existingCms, ...payload };
-
-    // Auto-recalculate Young Apostles standings from fixtures whenever fixtures exist
-    if (Array.isArray(merged.fixtures)) {
-      autoSyncYoungApostlesStandings(merged);
-    }
-
-    // Always stamp a fresh server-side timestamp so CDN cache-busting works
-    merged.lastUpdated = new Date().toISOString();
+    const { cms: merged, storage } = await saveCmsData(payload);
     const newContent = JSON.stringify(merged, null, 2);
 
-    // ── Write local copies for dev / self-hosted environments ─────────────────
-    try {
-      const cmsDir = path.join(process.cwd(), 'data');
-      const publicCmsDir = path.join(process.cwd(), 'public', 'data');
-      if (fs.existsSync(cmsDir)) {
-        fs.writeFileSync(path.join(cmsDir, 'cms.json'), newContent, 'utf-8');
+    // ── Optional GitHub backup mirror (only if server env token is configured)
+    const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || body.token;
+    let commitSha: string | undefined;
+    let commitUrl: string | undefined;
+    if (token) {
+      try {
+        const commitMessage = `cms: update ${label || 'content'} via Admin Portal`;
+        const result = await atomicGitCommit(
+          token,
+          [
+            { path: 'data/cms.json', content: newContent },
+            { path: 'public/data/cms.json', content: newContent },
+          ],
+          commitMessage
+        );
+        commitSha = result.sha;
+        commitUrl = result.url;
+      } catch (ghErr: any) {
+        console.warn('[/api/sync] Optional GitHub mirror skipped/failed:', ghErr.message);
       }
-      if (fs.existsSync(publicCmsDir)) {
-        fs.writeFileSync(path.join(publicCmsDir, 'cms.json'), newContent, 'utf-8');
-      }
-    } catch (localErr) {
-      console.warn('Could not write local cms.json copy:', localErr);
     }
-
-    // ── Atomic GitHub commit — both files in ONE commit → ONE Vercel deploy ──
-    const commitMessage = `cms: update ${label || 'content'} via Admin Portal`;
-    const result = await atomicGitCommit(
-      token,
-      [
-        { path: 'data/cms.json', content: newContent },
-        { path: 'public/data/cms.json', content: newContent },
-      ],
-      commitMessage
-    );
 
     return NextResponse.json(
       {
         success: true,
-        message: `Successfully pushed ${label || 'changes'} to live site!`,
-        commit: result.sha,
-        commitUrl: result.url,
+        directMode: true,
+        storage,
+        message: commitSha
+          ? `Published ${label || 'changes'} directly and mirrored to GitHub!`
+          : `Published ${label || 'changes'} directly to live site!`,
+        ...(commitSha ? { commit: commitSha, commitUrl } : {}),
       },
       { status: 200, headers: { 'Access-Control-Allow-Origin': '*' } }
     );
