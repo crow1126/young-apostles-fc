@@ -147,31 +147,31 @@ const FIXTURES_ROUND_1 = [
   { week: 1,  home: 'Vision FC',         away: 'Young Apostles',    venue: 'Nii Adjei Kraku Stadium',      date: 'Sep 5, 2026',  type: 'Away',  score: '3 - 0', result: 'L' },
   { week: 2,  home: 'Young Apostles',    away: 'Basake Holy Stars',  venue: 'Wenchi Sports Stadium',        date: 'Sep 13, 2026', type: 'Home',  score: '1 - 0', result: 'W', scorer: "Samuel Prempeh 7'" },
   { week: 3,  home: 'Debibi United',     away: 'Young Apostles',    venue: 'Debibi Park',                  date: 'Sep 20, 2026', type: 'Away',  score: '3 - 0', result: 'L' },
-  { week: 4,  home: 'Young Apostles',    away: 'Heart of Lions',    venue: 'Wenchi Sports Stadium',        date: 'Sep 27, 2026', type: 'Home',  score: '1 - 2', result: 'L' },
+  { week: 4,  home: 'Young Apostles',    away: 'Heart of Lions',    venue: 'Wenchi Sports Stadium',        date: 'Sep 27, 2026', type: 'Home',  score: '1 - 2', result: 'L', scorer: 'Prempeh' },
   { week: 5,  home: 'Samartex',          away: 'Young Apostles',    venue: 'Nsenkyire Sports Complex',     date: 'Oct 4, 2026',  type: 'Away',  score: '1 - 0', result: 'L' },
   { week: 6,  home: 'Young Apostles',    away: 'Aduana Stars',      venue: 'Wenchi Sports Stadium',        date: 'Oct 11, 2026', type: 'Home',  score: '1 - 0', result: 'W', scorer: 'Prempeh' },
   { week: 7,  home: 'Asante Kotoko',     away: 'Young Apostles',    venue: 'Baba Yara Sports Stadium',     date: 'Oct 18, 2026', type: 'Away',  score: '2 - 1', result: 'L' },
-  { week: 8,  home: 'Young Apostles',    away: 'Swedru All Blacks', venue: 'Wenchi Sports Stadium',        date: 'Oct 25, 2026', type: 'Home' },
+  { week: 8,  home: 'Young Apostles',    away: 'Swedru All Blacks', venue: 'Wenchi Sports Stadium',        date: 'Oct 25, 2026', type: 'Home',  score: '1 - 2', result: 'L' },
   { week: 9,  home: 'Young Apostles',    away: 'Karela United',     venue: 'Wenchi Sports Stadium',        date: 'Nov 1, 2026',  type: 'Home' },
-  { week: 10, home: 'Ashgold',           away: 'Young Apostles',    venue: 'Len Clay Stadium',             date: 'Nov 8, 2026',  type: 'Away' },
-  { week: 11, home: 'Young Apostles',    away: 'Medeama SC',        venue: 'Wenchi Sports Stadium',        date: 'Nov 15, 2026', type: 'Home' },
-  { week: 12, home: 'Berekum Chelsea',   away: 'Young Apostles',    venue: 'Golden City Park',             date: 'Nov 22, 2026', type: 'Away' },
-  { week: 13, home: 'Young Apostles',    away: 'Gold Stars FC',     venue: 'Wenchi Sports Stadium',        date: 'Nov 29, 2026', type: 'Home' },
-  { week: 14, home: 'Bechem United',     away: 'Young Apostles',    venue: 'Nana Fosu Gyeabour Park',      date: 'Dec 6, 2026',  type: 'Away' },
-  { week: 15, home: 'Young Apostles',    away: 'Hearts of Oak',     venue: 'Wenchi Sports Stadium',        date: 'Dec 13, 2026', type: 'Home' },
-  { week: 16, home: 'Dreams FC',         away: 'Young Apostles',    venue: 'Theatre of Dreams, Dawu',      date: 'Dec 20, 2026', type: 'Away' },
-  { week: 17, home: 'Young Apostles',    away: 'Port City',         venue: 'Wenchi Sports Stadium',        date: 'Dec 27, 2026', type: 'Home' }
+  { week: 10, home: 'Ashgold',           away: 'Young Apostles',    venue: 'Len Clay Stadium',             date: 'Nov 8, 2026',  type: 'Away',  score: '0 - 0', result: 'D' },
+  { week: 11, home: 'Young Apostles',    away: 'Medeama SC',        venue: 'Wenchi Sports Stadium',        date: 'Nov 15, 2026', type: 'Home',  score: '1 - 2', result: 'L' },
+  { week: 12, home: 'Berekum Chelsea',   away: 'Young Apostles',    venue: 'Golden City Park',             date: 'Nov 22, 2026', type: 'Away',  score: '2 - 1', result: 'L' },
+  { week: 13, home: 'Young Apostles',    away: 'Gold Stars FC',     venue: 'Wenchi Sports Stadium',        date: 'Dec 5, 2026',  type: 'Home',  score: '0 - 0', result: 'D' },
+  { week: 14, home: 'Bechem United',     away: 'Young Apostles',    venue: 'Nana Fosu Gyeabour Park',      date: 'Dec 13, 2026', type: 'Away',  score: '2 - 1', result: 'L' },
+  { week: 15, home: 'Young Apostles',    away: 'Hearts of Oak',     venue: 'Wenchi Sports Stadium',        date: 'Dec 20, 2026', type: 'Home',  score: '1 - 0', result: 'W', scorer: "Richmond Opoku 28' (pen)" },
+  { week: 16, home: 'Dreams FC',         away: 'Young Apostles',    venue: 'Theatre of Dreams, Dawu',      date: 'Dec 27, 2026', type: 'Away',  score: '0 - 0', result: 'D' },
+  { week: 17, home: 'Young Apostles',    away: 'Port City',         venue: 'Wenchi Sports Stadium',        date: 'Jan 3, 2027',  time: '3:00 PM', type: 'Home' }
 ];
 
 const FIXTURES_ROUND_2 = [
-  { week: 18, home: 'Young Apostles',    away: 'Vision FC',          venue: 'Wenchi Sports Stadium',        date: 'Jan 3, 2027',  type: 'Home' },
-  { week: 19, home: 'Basake Holy Stars', away: 'Young Apostles',     venue: 'Aiyinase Arena',               date: 'Jan 10, 2027', type: 'Away' },
-  { week: 20, home: 'Young Apostles',    away: 'Debibi United',      venue: 'Wenchi Sports Stadium',        date: 'Jan 17, 2027', type: 'Home' },
-  { week: 21, home: 'Heart of Lions',    away: 'Young Apostles',     venue: 'Kpando Stadium',               date: 'Jan 24, 2027', type: 'Away' },
-  { week: 22, home: 'Young Apostles',    away: 'Samartex',           venue: 'Wenchi Sports Stadium',        date: 'Jan 31, 2027', type: 'Home' },
-  { week: 23, home: 'Aduana Stars',      away: 'Young Apostles',     venue: 'Nana Agyemang Badu I Park',    date: 'Feb 7, 2027',  type: 'Away' },
-  { week: 24, home: 'Young Apostles',    away: 'Asante Kotoko',      venue: 'Wenchi Sports Stadium',        date: 'Feb 14, 2027', type: 'Home' },
-  { week: 25, home: 'Swedru All Blacks', away: 'Young Apostles',     venue: 'Swedru Park',                  date: 'Feb 21, 2027', type: 'Away' },
+  { week: 18, home: 'Young Apostles',    away: 'Vision FC',          venue: 'Wenchi Sports Stadium',        date: 'Jan 3, 2027',  time: '3:30 PM', type: 'Home' },
+  { week: 19, home: 'Basake Holy Stars', away: 'Young Apostles',     venue: 'Aiyinase Arena',               date: 'Jan 10, 2027', time: '3:30 PM', type: 'Away' },
+  { week: 20, home: 'Young Apostles',    away: 'Debibi United',      venue: 'Wenchi Sports Stadium',        date: 'Jan 17, 2027', time: '3:30 PM', type: 'Home' },
+  { week: 21, home: 'Heart of Lions',    away: 'Young Apostles',     venue: 'Kpando Stadium',               date: 'Jan 24, 2027', time: '3:30 PM', type: 'Away' },
+  { week: 22, home: 'Young Apostles',    away: 'Samartex',           venue: 'Wenchi Sports Stadium',        date: 'Jan 31, 2027', time: '3:30 PM', type: 'Home' },
+  { week: 23, home: 'Aduana Stars',      away: 'Young Apostles',     venue: 'Nana Agyemang Badu I Park',    date: 'Feb 7, 2027',  time: '3:30 PM', type: 'Away' },
+  { week: 24, home: 'Young Apostles',    away: 'Asante Kotoko',      venue: 'Wenchi Sports Stadium',        date: 'Feb 14, 2027', time: '3:30 PM', type: 'Home' },
+  { week: 25, home: 'Swedru All Blacks', away: 'Young Apostles',     venue: 'Swedru Park',                  date: 'Feb 21, 2027', time: '3:30 PM', type: 'Away' },
   { week: 26, home: 'Karela United',     away: 'Young Apostles',     venue: 'Naa Sheriga Sports Complex',   date: 'Feb 28, 2027', type: 'Away' },
   { week: 27, home: 'Young Apostles',    away: 'Ashgold',            venue: 'Wenchi Sports Stadium',        date: 'Mar 7, 2027',  type: 'Home' },
   { week: 28, home: 'Medeama SC',        away: 'Young Apostles',     venue: 'T&A Stadium, Tarkwa',          date: 'Mar 14, 2027', type: 'Away' },
@@ -635,7 +635,7 @@ function renderFixturesModal(roundNum) {
         <span style="font-weight:700; color:var(--ya-green); font-size:0.8rem; margin-right:0.5rem;">WK ${fx.week}</span>
         <strong>${fx.home}</strong> vs <strong>${fx.away}</strong>
         <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">
-          ${fx.venue} &bull; ${fx.date}
+          ${fx.venue} &bull; ${fx.date}${fx.time && !hasScore ? ` &bull; ${fx.time}` : ''}
           ${fx.scorer ? `<span style="color:#15803d; font-weight:700; margin-left:6px;"><i class="fa-solid fa-futbol"></i> ${fx.scorer}</span>` : ''}
         </div>
       </div>
@@ -1523,6 +1523,19 @@ const HERO_AWARD_ARTICLE = {
 };
 
 const DEFAULT_UNIFIED_BLOGS = [
+  {
+    "id": "young-apostles-end-winless-run-hearts-of-oak",
+    "title": "YOUNG APOSTLES END WINLESS RUN WITH HARD-FOUGHT VICTORY OVER HEARTS OF OAK",
+    "category": "MATCH REPORT",
+    "badgeClass": "news-badge-pill--match",
+    "date": "Dec 20, 2026",
+    "source": "Apostles Media Dispatch",
+    "author": "Young Apostles FC",
+    "image": "assets/md15-hearts-win.jpg",
+    "excerpt": "Young Apostles FC returned to winning ways in the Ghana Premier League with a crucial 1-0 victory over Hearts of Oak at the Wenchi Stadium on Sunday, ending an eight-game winless run.",
+    "content": "<p>Young Apostles FC returned to winning ways in the Ghana Premier League with a crucial 1-0 victory over Hearts of Oak at the Wenchi Stadium on Sunday, ending an eight-game winless run.</p><p>Richmond Opoku scored the decisive goal from the penalty spot in the 28th minute to hand the Apostles all three points in their Matchweek 15 encounter.</p><p>The Wenchi-based side showed determination and resilience to protect their first-half advantage, securing a much-needed victory against one of the league&rsquo;s established sides.</p><p>The result provides a timely boost to Young Apostles&rsquo; survival ambitions as they look to build momentum and climb away from the relegation zone in the coming fixtures.</p><div style=\"margin:1.5rem 0;padding:1.25rem;background:rgba(0,87,184,0.06);border-left:4px solid #0057B8;border-radius:0 8px 8px 0;\"><p style=\"font-weight:800;color:#001489;font-size:1.1rem;margin:0 0 0.25rem;\">FULL TIME: Young Apostles FC 1-0 Hearts of Oak</p><p style=\"margin:0 0 0.5rem 0;color:#64748B;\">⚽ Scorer: Richmond Opoku (28' pen) &bull; 📍 Wenchi Stadium &bull; Matchweek 15</p><p style=\"margin:0;color:#0057B8;font-weight:700;\">Ghana Premier League 2026/27</p></div>",
+    "readTime": "2 min read"
+  },
   {
     "id": "match-preview-young-apostles-set-for-asante-kotoko-test-at-baba-yara",
     "title": "MATCH PREVIEW: Young Apostles Set for Asante Kotoko Test at Baba Yara",
@@ -2567,90 +2580,42 @@ if (window.BroadcastChannel) {
 }
 
 // -------------------------------------------------------------
-// HERO SECTION CONTROLLER & AUTO-SLIDESHOW (Player of the Month)
+// HERO SECTION CONTROLLER (Single Static Photo — No Slideshow)
 // -------------------------------------------------------------
 let heroSlideshowTimer = null;
 let currentHeroImages = [
-  'assets/prempeh-potm-award.jpg',
-  'assets/prempeh-potm-boots.jpg'
+  'assets/prempeh-potm-award.jpg'
 ];
 let currentHeroIndex = 0;
 
 function startHeroSlideshow() {
-  if (heroSlideshowTimer) return;
-  heroSlideshowTimer = setInterval(() => {
-    goToHeroSlide(currentHeroIndex + 1);
-  }, 5000);
-}
-
-function resetHeroSlideshowTimer() {
+  // Disabled: single static hero photo with no transition
   if (heroSlideshowTimer) {
     clearInterval(heroSlideshowTimer);
     heroSlideshowTimer = null;
   }
-  heroSlideshowTimer = setInterval(() => {
-    goToHeroSlide(currentHeroIndex + 1);
-  }, 5000);
 }
 
-function goToHeroSlide(index) {
-  const slides = document.querySelectorAll('.hero-bg-slide');
-  if (!slides || slides.length < 2) return;
+function resetHeroSlideshowTimer() {
+  // Disabled: single static hero photo with no transition
+  if (heroSlideshowTimer) {
+    clearInterval(heroSlideshowTimer);
+    heroSlideshowTimer = null;
+  }
+}
 
-  const count = slides.length;
-  currentHeroIndex = ((index % count) + count) % count;
-
-  slides.forEach((sl, idx) => {
-    if (idx === currentHeroIndex) {
-      sl.classList.add('active');
-      sl.style.opacity = '1';
-      sl.style.zIndex = '2';
-    } else {
-      sl.classList.remove('active');
-      sl.style.opacity = '0';
-      sl.style.zIndex = '1';
-    }
-  });
-
-  updateHeroDots();
+function goToHeroSlide() {
+  // Disabled: single static hero photo with no transition
+  currentHeroIndex = 0;
 }
 
 function updateHeroDots() {
-  const dots = document.querySelectorAll('.hero-slide-dot');
-  dots.forEach((d, idx) => {
-    if (idx === currentHeroIndex) {
-      d.classList.add('active');
-    } else {
-      d.classList.remove('active');
-    }
-  });
+  const dotsContainer = document.getElementById('heroSlideDots');
+  if (dotsContainer) dotsContainer.style.display = 'none';
 }
 
 function initHeroSwipe() {
-  const heroSec = document.querySelector('.hero-section');
-  if (!heroSec || heroSec._swipeBound) return;
-  heroSec._swipeBound = true;
-  let startX = 0;
-  let startY = 0;
-  heroSec.addEventListener('touchstart', (e) => {
-    if (e.touches && e.touches[0]) {
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-    }
-  }, { passive: true });
-  heroSec.addEventListener('touchend', (e) => {
-    if (!e.changedTouches || !e.changedTouches[0]) return;
-    const diffX = e.changedTouches[0].clientX - startX;
-    const diffY = e.changedTouches[0].clientY - startY;
-    if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY)) {
-      if (diffX < 0) {
-        goToHeroSlide(currentHeroIndex + 1);
-      } else {
-        goToHeroSlide(currentHeroIndex - 1);
-      }
-      resetHeroSlideshowTimer();
-    }
-  }, { passive: true });
+  // Disabled: single static hero photo with no transition
 }
 
 // Window global bindings for inline HTML onclick handlers
@@ -2716,56 +2681,27 @@ function applyHeroWriteup() {
     subtitleEl.innerHTML = sanitizeHeroText(heroData.subtitle);
   }
 
-  // Gather hero images
-  let imgList = [];
-  if (Array.isArray(heroData.images) && heroData.images.length > 0) {
-    imgList = heroData.images.filter(Boolean);
-  } else {
-    if (heroData.image) imgList.push(heroData.image);
-    if (heroData.image2) imgList.push(heroData.image2);
-  }
-  if (imgList.length === 0) {
-    imgList = ['assets/prempeh-potm-award.jpg', 'assets/prempeh-potm-boots.jpg'];
-  }
-  currentHeroImages = imgList;
+  // Single static hero photo (no change or transition)
+  const singleHeroImg = (heroData && heroData.image)
+    || (Array.isArray(heroData && heroData.images) && heroData.images[0])
+    || 'assets/prempeh-potm-award.jpg';
+  currentHeroImages = [singleHeroImg];
+  currentHeroIndex = 0;
 
-  // Manage slides wrap
   const slidesWrap = document.getElementById('heroSlidesWrap');
   if (slidesWrap) {
-    const existingSlides = Array.from(slidesWrap.querySelectorAll('.hero-bg-slide'));
-    const needsUpdate = existingSlides.length !== currentHeroImages.length || existingSlides.some((img, i) => !img.src.includes(currentHeroImages[i]) && img.src !== currentHeroImages[i]);
-    if (needsUpdate) {
-      currentHeroIndex = 0;
-      slidesWrap.innerHTML = currentHeroImages.map((src, idx) => `
-        <img src="${src}" alt="Young Apostles FC Photo ${idx + 1}" class="hero-bg-slide ${idx === 0 ? 'active' : ''}" ${idx === 0 ? 'id="heroBgImage"' : ''} style="opacity:${idx === 0 ? '1' : '0'}; z-index:${idx === 0 ? '2' : '1'};">
-      `).join('');
-    }
+    slidesWrap.innerHTML = `<img src="${singleHeroImg}" alt="Young Apostles FC Hero" class="hero-bg-image" id="heroBgImage">`;
   }
 
-  // Manage slide dots
+  // Hide any slide dots & stop any slideshow timer
   const dotsContainer = document.getElementById('heroSlideDots');
   if (dotsContainer) {
-    if (currentHeroImages.length > 1) {
-      dotsContainer.style.display = 'inline-flex';
-      const existingDots = dotsContainer.querySelectorAll('.hero-slide-dot');
-      if (existingDots.length !== currentHeroImages.length) {
-        dotsContainer.innerHTML = currentHeroImages.map((_, idx) => `
-          <button type="button" class="hero-slide-dot ${idx === currentHeroIndex ? 'active' : ''}" onclick="goToHeroSlide(${idx}); resetHeroSlideshowTimer();" aria-label="Photo ${idx + 1}"></button>
-        `).join('');
-      } else {
-        updateHeroDots();
-      }
-      startHeroSlideshow();
-    } else {
-      dotsContainer.style.display = 'none';
-      if (heroSlideshowTimer) {
-        clearInterval(heroSlideshowTimer);
-        heroSlideshowTimer = null;
-      }
-    }
+    dotsContainer.style.display = 'none';
   }
-
-  initHeroSwipe();
+  if (heroSlideshowTimer) {
+    clearInterval(heroSlideshowTimer);
+    heroSlideshowTimer = null;
+  }
 
   if (ctaBtn) {
     if (heroData.ctaText) {

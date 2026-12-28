@@ -1,19 +1,30 @@
 {
-  "lastUpdated": "2026-10-28T16:05:47.426Z",
+  "lastUpdated": "2026-12-28T22:03:48.902Z",
   "hero": {
     "headline": "Samuel Prempeh Wins AJ Construction & Building Player of the Month",
     "subtitle": "Young Apostles FC striker Samuel Prempeh has been named the club's AJ Construction & Building Player of the Month after scoring all 3 goals after Matchday Six of the 2026/27 Ghana Premier League season.<br><br><strong>#YAFC #AgyaNa&#390;w&#596;Tumi</strong>",
     "image": "assets/prempeh-potm-award.jpg",
-    "image2": "assets/prempeh-potm-boots.jpg",
     "ctaText": "Read Full Award Story & Gallery",
     "ctaLink": "#news",
     "images": [
-      "assets/prempeh-potm-award.jpg",
-      "assets/prempeh-potm-boots.jpg"
+      "assets/prempeh-potm-award.jpg"
     ],
     "exclusiveArticleId": "samuel-prempeh-player-of-the-month"
   },
   "blogs": [
+    {
+      "id": "young-apostles-end-winless-run-hearts-of-oak",
+      "title": "YOUNG APOSTLES END WINLESS RUN WITH HARD-FOUGHT VICTORY OVER HEARTS OF OAK",
+      "category": "MATCH REPORT",
+      "badgeClass": "news-badge-pill--match",
+      "date": "Dec 20, 2026",
+      "source": "Apostles Media Dispatch",
+      "author": "Young Apostles FC",
+      "image": "assets/md15-hearts-win.jpg",
+      "excerpt": "Young Apostles FC returned to winning ways in the Ghana Premier League with a crucial 1-0 victory over Hearts of Oak at the Wenchi Stadium on Sunday, ending an eight-game winless run.",
+      "content": "<p>Young Apostles FC returned to winning ways in the Ghana Premier League with a crucial 1-0 victory over Hearts of Oak at the Wenchi Stadium on Sunday, ending an eight-game winless run.</p><p>Richmond Opoku scored the decisive goal from the penalty spot in the 28th minute to hand the Apostles all three points in their Matchweek 15 encounter.</p><p>The Wenchi-based side showed determination and resilience to protect their first-half advantage, securing a much-needed victory against one of the league&rsquo;s established sides.</p><p>The result provides a timely boost to Young Apostles&rsquo; survival ambitions as they look to build momentum and climb away from the relegation zone in the coming fixtures.</p><div style=\"margin:1.5rem 0;padding:1.25rem;background:rgba(0,87,184,0.06);border-left:4px solid #0057B8;border-radius:0 8px 8px 0;\"><p style=\"font-weight:800;color:#001489;font-size:1.1rem;margin:0 0 0.25rem;\">FULL TIME: Young Apostles FC 1-0 Hearts of Oak</p><p style=\"margin:0 0 0.5rem 0;color:#64748B;\">&#9917; Scorer: Richmond Opoku (28' pen) &bull; &#128205; Wenchi Stadium &bull; Matchweek 15</p><p style=\"margin:0;color:#0057B8;font-weight:700;\">Ghana Premier League 2026/27</p></div>",
+      "readTime": "2 min read"
+    },
     {
       "id": "match-preview-young-apostles-set-for-asante-kotoko-test-at-baba-yara",
       "title": "MATCH PREVIEW: Young Apostles Set for Asante Kotoko Test at Baba Yara",
@@ -51,19 +62,6 @@
       "image": "assets/md5-samartex-preview.jpg",
       "excerpt": "Young Apostles FC will return to Ghana Premier League action on Sunday, October 4, when they travel to the Nsenkyire Sports Arena to face FC Samartex 1996 in Matchday Five.",
       "content": "<p>Young Apostles FC will return to Ghana Premier League action on Sunday, October 4, when they travel to the Nsenkyire Sports Arena to face FC Samartex 1996 in Matchday Five.</p><p>The Apostles head into the fixture looking to respond after a difficult opening four matches, having recorded one victory and three defeats so far. Their only win came at home against Basake Holy Stars, while defeats against Vision FC, Debibi United and Hearts of Lions have left the team with three points from four games.</p><p>The latest setback came on Matchday Four, when Young Apostles suffered a 2–1 home defeat to Hearts of Lions. The team will now be looking to turn their fortunes around on the road and return to winning ways.</p><p>Samartex, meanwhile, have made an unbeaten start to the campaign, with two wins and two draws from their opening four matches. They currently have eight points and most recently drew 1–1 with Asante Kotoko at the Nsenkyire Sports Arena.</p><p>Sunday’s encounter therefore presents another demanding test for the Apostles, but the previous meetings between the two clubs provide an interesting backdrop.</p><h4>Head-to-Head Record</h4><p>Young Apostles and Samartex have met four times in their recent Ghana Premier League history, with both sides recording two victories and one draw?</p><p>Actually, the four results shown in the supplied head-to-head record are:</p><div style=\"margin:1rem 0;padding:1rem;background:rgba(0,0,0,0.03);border-radius:8px;\"><p style=\"margin:0 0 0.35rem;font-weight:600;\">&bull; 24 May 2026: Young Apostles 2–0 Samartex</p><p style=\"margin:0 0 0.35rem;font-weight:600;\">&bull; 4 January 2026: Samartex 2–0 Young Apostles</p><p style=\"margin:0 0 0.35rem;font-weight:600;\">&bull; 2025: Young Apostles 1–1 Samartex</p><p style=\"margin:0;font-weight:600;\">&bull; 2024: Samartex 0–1 Young Apostles</p></div><p>That gives Young Apostles two wins, one draw and one defeat across those four meetings, with five goals scored and three conceded. The most recent meeting ended in a 2–0 victory for Young Apostles.</p><p>With the points at stake and both teams looking to make progress in the early stages of the campaign, the Apostles will aim to produce a strong away performance and return from Samreboi with a positive result.</p><div style=\"margin:1.5rem 0;padding:1.25rem;background:rgba(0,87,184,0.06);border-left:4px solid #0057B8;border-radius:0 8px 8px 0;\"><p style=\"font-weight:800;color:#001489;font-size:1.05rem;margin:0 0 0.25rem;\">FC Samartex 1996 vs Young Apostles FC</p><p style=\"margin:0;color:#64748B;\">📅 Sunday, October 4, 2026 &bull; ⏰ 3:00 PM &bull; 📍 Nsenkyire Sports Arena, Samreboi</p></div>",
-      "readTime": "3 min read"
-    },
-    {
-      "id": "young-apostles-second-home-test-lions",
-      "title": "Young Apostles Set for Second Home Test Against Hearts of Lions",
-      "category": "CLUB NEWS",
-      "badgeClass": "news-badge-pill--preview",
-      "date": "Sep 26, 2026",
-      "source": "Apostles Media Dispatch",
-      "author": "Young Apostles FC",
-      "image": "assets/md2-holy-stars-preview.jpg",
-      "excerpt": "Young Apostles FC return to the Nana Abrefa VII Stadium in Wenchi on Sunday as they host Hearts of Lions in their second home game of the 2026/27 Ghana Premier League season.",
-      "content": "<p>Young Apostles FC return to the Nana Abrefa VII Stadium in Wenchi on Sunday as they host Hearts of Lions in their second home game of the 2026/27 Ghana Premier League season.</p><p>The Apostles head into Matchday 4 with three points from their opening three matches, having recorded one win and two defeats.</p><p>Young Apostles opened their campaign with a 3-0 defeat away to Vision FC before responding with a 1-0 victory over Basake Holy Stars in their first home game of the season.</p><p>They were, however, beaten 2-1 by Debibi United in their most recent outing and will be determined to return to winning ways in front of their home supporters.</p><p>Hearts of Lions are also searching for their first victory of the campaign. The Kpando-based side began the season with a goalless draw against Aduana FC before suffering a 2-1 away defeat to Asante Kotoko. They were held to another draw, this time 1-1, by Swedru All Blacks in their third match.</p><h4>Apostles Hold Recent Home Advantage</h4><p>Young Apostles have enjoyed a strong record against Hearts of Lions at the Nana Abrefa VII Stadium in recent meetings, winning both of the last two visits.</p><div style=\"margin:1.5rem 0;padding:1.25rem;background:rgba(0,87,184,0.06);border-left:4px solid #0057B8;border-radius:0 8px 8px 0;\"><blockquote style=\"font-style:italic;font-size:1.05rem;color:#001489;margin:0 0 0.5rem 0;\">\"We can't afford to drop points at home. We have to go all out and fight for all three points against Hearts of Lions.\"</blockquote><cite style=\"font-weight:700;color:#C9943A;font-size:0.85rem;\">&mdash; Assistant Coach Abubakar Fuseini</cite></div><p><strong>DATE: Sunday, September 27, 2026 &bull; Kick Off: 3:00 PM &bull; Nana Abrefa VII Stadium, Wenchi</strong></p>",
       "readTime": "3 min read"
     }
   ],
@@ -370,7 +368,7 @@
       "away": "Swedru All Blacks",
       "venue": "Wenchi Sports Stadium",
       "date": "Oct 25, 2026",
-      "score": "1 -  2",
+      "score": "1 - 2",
       "result": "L",
       "scorer": "",
       "type": "Home"
@@ -389,7 +387,9 @@
       "away": "Young Apostles",
       "venue": "Len Clay Stadium",
       "date": "Nov 8, 2026",
-      "type": "Away"
+      "type": "Away",
+      "score": "0 - 0",
+      "result": "D"
     },
     {
       "week": 11,
@@ -397,7 +397,9 @@
       "away": "Medeama SC",
       "venue": "Wenchi Sports Stadium",
       "date": "Nov 15, 2026",
-      "type": "Home"
+      "type": "Home",
+      "score": "1 - 2",
+      "result": "L"
     },
     {
       "week": 12,
@@ -405,47 +407,59 @@
       "away": "Young Apostles",
       "venue": "Golden City Park",
       "date": "Nov 22, 2026",
-      "type": "Away"
+      "type": "Away",
+      "score": "2 - 1",
+      "result": "L"
     },
     {
       "week": 13,
       "home": "Young Apostles",
       "away": "Gold Stars FC",
       "venue": "Wenchi Sports Stadium",
-      "date": "Nov 29, 2026",
-      "type": "Home"
+      "date": "Dec 5, 2026",
+      "type": "Home",
+      "score": "0 - 0",
+      "result": "D"
     },
     {
       "week": 14,
       "home": "Bechem United",
       "away": "Young Apostles",
       "venue": "Nana Fosu Gyeabour Park",
-      "date": "Dec 6, 2026",
-      "type": "Away"
+      "date": "Dec 13, 2026",
+      "type": "Away",
+      "score": "2 - 1",
+      "result": "L"
     },
     {
       "week": 15,
       "home": "Young Apostles",
       "away": "Hearts of Oak",
       "venue": "Wenchi Sports Stadium",
-      "date": "Dec 13, 2026",
-      "type": "Home"
+      "date": "Dec 20, 2026",
+      "type": "Home",
+      "score": "1 - 0",
+      "result": "W",
+      "scorer": "Richmond Opoku 28' (pen)"
     },
     {
       "week": 16,
       "home": "Dreams FC",
       "away": "Young Apostles",
       "venue": "Theatre of Dreams, Dawu",
-      "date": "Dec 20, 2026",
-      "type": "Away"
+      "date": "Dec 27, 2026",
+      "type": "Away",
+      "score": "0 - 0",
+      "result": "D"
     },
     {
       "week": 17,
       "home": "Young Apostles",
       "away": "Port City",
       "venue": "Wenchi Sports Stadium",
-      "date": "Dec 27, 2026",
-      "type": "Home"
+      "date": "Jan 3, 2027",
+      "type": "Home",
+      "time": "3:00 PM"
     },
     {
       "week": 18,
@@ -453,7 +467,8 @@
       "away": "Vision FC",
       "venue": "Wenchi Sports Stadium",
       "date": "Jan 3, 2027",
-      "type": "Home"
+      "type": "Home",
+      "time": "3:30 PM"
     },
     {
       "week": 19,
@@ -461,7 +476,8 @@
       "away": "Young Apostles",
       "venue": "Aiyinase Arena",
       "date": "Jan 10, 2027",
-      "type": "Away"
+      "type": "Away",
+      "time": "3:30 PM"
     },
     {
       "week": 20,
@@ -469,7 +485,8 @@
       "away": "Debibi United",
       "venue": "Wenchi Sports Stadium",
       "date": "Jan 17, 2027",
-      "type": "Home"
+      "type": "Home",
+      "time": "3:30 PM"
     },
     {
       "week": 21,
@@ -477,7 +494,8 @@
       "away": "Young Apostles",
       "venue": "Kpando Stadium",
       "date": "Jan 24, 2027",
-      "type": "Away"
+      "type": "Away",
+      "time": "3:30 PM"
     },
     {
       "week": 22,
@@ -485,7 +503,8 @@
       "away": "Samartex",
       "venue": "Wenchi Sports Stadium",
       "date": "Jan 31, 2027",
-      "type": "Home"
+      "type": "Home",
+      "time": "3:30 PM"
     },
     {
       "week": 23,
@@ -493,7 +512,8 @@
       "away": "Young Apostles",
       "venue": "Nana Agyemang Badu I Park",
       "date": "Feb 7, 2027",
-      "type": "Away"
+      "type": "Away",
+      "time": "3:30 PM"
     },
     {
       "week": 24,
@@ -501,7 +521,8 @@
       "away": "Asante Kotoko",
       "venue": "Wenchi Sports Stadium",
       "date": "Feb 14, 2027",
-      "type": "Home"
+      "type": "Home",
+      "time": "3:30 PM"
     },
     {
       "week": 25,
@@ -509,7 +530,8 @@
       "away": "Young Apostles",
       "venue": "Swedru Park",
       "date": "Feb 21, 2027",
-      "type": "Away"
+      "type": "Away",
+      "time": "3:30 PM"
     },
     {
       "week": 26,
